@@ -15,19 +15,6 @@ Downloads the CASIE corpus and produces two output CSV files:
       Discoverer names, Capabilities) and assembling them into a compact,
       Systems-Update-focused narrative.
 
-Why the second file matters
-----------------------------
-The Systems Update and Traceability constructs did not emerge from
-the existing corpus because all sources are external incident reports
-describing WHAT happened. Systems Update requires vocabulary about
-patch failures and CVE exposure (unpatched, CVE, legacy, EOL).
-
-CASIE's Patch/Discover annotations contain exactly that vocabulary
-as structured spans: CVE IDs, Vulnerable_System names, Patch releases.
-Extracting and concentrating these spans into a dedicated narrative
-amplifies the Systems Update signal before TF-IDF, giving the
-clustering algorithm a denser and more separable feature vector.
-
 Numbers:
   DiscoverVulnerability articles: 383
   PatchVulnerability articles:    336
@@ -56,6 +43,7 @@ Outputs
 
 import os, json, glob, re, csv, sys
 import numpy as np
+from datetime import datetime
 
 CASIE_REPO   = "https://github.com/Ebiquity/CASIE.git"
 CASIE_DIR    = "./CASIE"
@@ -216,7 +204,7 @@ def clone_casie():
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("=" * 60)
-    print("CASIE CORPUS DOWNLOAD AND EXTRACTION")
+    print(f"   CASIE CORPUS DOWNLOAD AND EXTRACTION {datetime.now()}")
     print("=" * 60)
 
     print("\n[1/4] Cloning CASIE repository...")

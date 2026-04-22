@@ -42,6 +42,7 @@ import os
 import pickle
 import re
 from datasketch import MinHash, MinHashLSH
+from datetime import datetime
 
 # ── CONFIGURE PATHS ───────────────────────────────────────────────────────────
 VCDB_JSON_DIR   = "./VCDB/data/json"
@@ -332,7 +333,7 @@ def dedup(records, threshold=LSH_THRESHOLD, num_perm=LSH_NUM_PERM):
 
 if __name__ == "__main__":
     print("=" * 72)
-    print("MERGE DATASETS")
+    print(f"  MERGE DATASETS  {datetime.now()}")
     print("  VCDB + HM_MAIN + HM_ABBIATI + CASIE + CASIE_SYSUPDATE + NVD + KEV + SIEM")
     print("=" * 72)
 

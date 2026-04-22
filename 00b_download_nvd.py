@@ -69,6 +69,7 @@ Citation
 
 import os, sys, json, lzma, csv, time, argparse
 import urllib.request, urllib.error
+from datetime import datetime
 
 # ── CONFIGURATION ──────────────────────────────────────────────────────────────
 FKIE_BASE      = "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download"
@@ -361,7 +362,7 @@ def main():
     years = args.years or list(range(args.start, args.end + 1))
 
     print("=" * 62)
-    print("NVD CVE CORPUS BUILDER — FKIE Mirror")
+    print(f"NVD CVE CORPUS BUILDER — FKIE Mirror {datetime.now()}")
     print(f"  Years:     {years[0]}–{years[-1]}  ({len(years)} files)")
     print(f"  Filter:    CVSS >= {args.min_cvss}, desc >= {args.min_words} words")
     print(f"  Cache:     {CACHE_DIR}/")

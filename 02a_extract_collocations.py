@@ -23,6 +23,7 @@ Outputs: output/collocations_bigrams.tsv      all scored bigrams
 
 import re, pickle, math, os, unicodedata, csv
 from collections import Counter
+from datetime import datetime
 
 INPUT_PKL  = "./output/merged_corpus.pkl"
 OUTPUT_DIR = "./output"
@@ -131,7 +132,7 @@ def is_cyber(phrase):
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print("Loading corpus...")
+    print(f"Loading corpus... {datetime.now()}")
     with open(INPUT_PKL, "rb") as f:
         records = pickle.load(f)
     print(f"  {len(records):,} records")

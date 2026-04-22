@@ -33,6 +33,8 @@ Outputs land in ./output/viz/
 
 import pickle, os, argparse, sys
 import networkx as nx
+from datetime import datetime
+
 
 GRAPH_PKL  = "./output/unified_graph.pkl"
 OUTPUT_DIR = "./output/viz"
@@ -365,7 +367,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     G = load_graph()
-    print()
+    print(f" {datetime.now()}")
 
     if args.mode == 1:
         print("Mode 1 — ATT&CK + D3FEND interactive HTML")

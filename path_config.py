@@ -7,6 +7,8 @@ Edit the paths in this file once; all scripts import from here.
 Run setup.sh first to clone the required repositories.
 """
 import os, glob, sys
+from datetime import datetime
+
 
 # ── User-supplied CSV files (place in ./data/) ────────────────────────────────
 DATA_DIR      = "../data"
@@ -24,6 +26,7 @@ D3FEND_TTL      = "./d3fend-ontology/src/ontology/d3fend-protege.ttl"
 OUTPUT_DIR    = "./output"
 CLUSTERED_PKL = "./output/corpus_clustered.pkl"
 
+print (f"   {datetime.now()}")
 # ── ATT&CK auto-detection ─────────────────────────────────────────────────────
 def find_attack_bundle(directory=ATTACK_STIX_DIR):
     """Return path to highest available ATT&CK enterprise bundle."""

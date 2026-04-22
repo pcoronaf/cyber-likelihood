@@ -27,6 +27,8 @@ Output:
 import json, glob, pickle, os, re, hashlib, time
 import networkx as nx
 import numpy as np
+from datetime import datetime
+
 
 # ── CONFIGURE PATHS ───────────────────────────────────────────────────────────
 # ATT&CK: auto-detects highest available version in attack-stix-data/
@@ -82,7 +84,7 @@ G = nx.MultiDiGraph()
 # ══════════════════════════════════════════════════════════════════════════════
 # 1. ATT&CK STIX LAYER
 # ══════════════════════════════════════════════════════════════════════════════
-print("[1/5] Loading ATT&CK STIX...")
+print(f"[1/5] Loading ATT&CK STIX... {datetime.now()}")
 with open(ATTACK_STIX, encoding="utf-8") as f:
     bundle = json.load(f)
 

@@ -31,6 +31,7 @@ from sklearn.decomposition import TruncatedSVD
 from sklearn.preprocessing import normalize
 from sklearn.metrics import silhouette_score
 from sklearn.cluster import KMeans
+from datetime import datetime
 
 INPUT_PKL  = "./output/corpus_normalized.pkl"
 OUTPUT_DIR = "./output"
@@ -46,14 +47,14 @@ def build_tfidf(texts):
         sublinear_tf  = True,      # tf'(t,d) = 1 + log(tf(t,d))
         smooth_idf    = True,      # idf(t) = log((1+N)/(1+df(t))) + 1
         norm          = "l2",      # unit-length document vectors
-        min_df        = 10,        # same 0.06% threshold as paper's min_df=20
+        min_df        = 10,        # 0.06% threshold  min_df=20
         max_df        = 0.90,
         token_pattern = r"[a-z][a-z0-9_]*[a-z0-9]|[a-z]",
     )
     X = vec.fit_transform(texts)
     N, V = X.shape
     print(f"  Shape: {N:,} x {V:,}   NNZ={X.nnz:,}   density={X.nnz/(N*V):.4%}")
-    print(f"  (Paper: 33,412 x 12,400   NNZ~4.7M   density=1.13%)")
+    print(f"  (Expected: 33,412 x 12,400   NNZ~4.7M   density=1.13%)")
     return X, vec
 
 
@@ -182,7 +183,7 @@ def assign_constructs(labels, term_cents, feat, records, centers, Z_n):
 
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print("Loading normalized corpus...")
+    print(f"Loading normalized corpus... {datetime.now()}")
     with open(INPUT_PKL, "rb") as f:
         records = pickle.load(f)
     texts = [r["normalized"] for r in records]

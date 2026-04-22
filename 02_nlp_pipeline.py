@@ -24,6 +24,7 @@ Output:  output/corpus_normalized.pkl
 
 import re, unicodedata, pickle, os, sys
 import numpy as np
+from datetime import datetime
 
 # ── CONFIGURE ─────────────────────────────────────────────────────────────────
 INPUT_PKL  = "./output/merged_corpus.pkl"      # 
@@ -34,7 +35,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 sys.path.insert(0, OUTPUT_DIR)
 try:
     from phrase_table import PHRASES
-    print(f"Loaded {len(PHRASES):,} corpus-derived collocations from phrase_table.py")
+    print(f"Loaded {len(PHRASES):,} corpus-derived collocations from phrase_table.py {datetime.now()}")
 except ImportError:
     print("WARNING: phrase_table.py not found. Run 02a_extract_collocations.py first.")
     PHRASES = []
@@ -192,7 +193,7 @@ def normalize(text: str) -> str:
 
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print("Loading corpus...")
+    print("Loading corpus... ")
     with open(INPUT_PKL, "rb") as f:
         records = pickle.load(f)
     print(f"  {len(records):,} records")
@@ -210,7 +211,7 @@ if __name__ == "__main__":
     print(f"Token stats: median={np.median(lengths):.0f}  "
           f"IQR=[{np.percentile(lengths,25):.0f}-{np.percentile(lengths,75):.0f}]  "
           f"P95={np.percentile(lengths,95):.0f}")
-    print("(Paper: median=38  IQR=[21-79])")
+    print("(Expected: median=38  IQR=[21-79])")
 
     # Save
     with open(f"{OUTPUT_DIR}/corpus_normalized.pkl", "wb") as f:
