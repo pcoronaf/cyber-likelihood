@@ -1,0 +1,241 @@
+# =============================================================================
+# Metric Registry — Artifact A3
+# "Measuring Risk Likelihood in Cybersecurity" (Corona-Fraga et al., 2026,
+# Applied Sciences). Companion file for pcoronaf/cyber-likelihood.
+#
+# Each metric records: construct, unit, gathering method/tool, metric formula,
+# orientation, and normalization rule, so that component scores remain
+# reproducible. Component scores are aggregated with a confidence-weighted
+# mean; see `aggregation` and `confidence_model` at the end of this file.
+# =============================================================================
+
+version: "1.0-thesis"
+date: "2026-08"
+constructs:
+  E: { name: Exposure,        role: enhancer  }
+  T: { name: Traceability,    role: mitigator }
+  M: { name: Motivation,      role: enhancer  }
+  U: { name: Systems Update,  role: mitigator }
+
+metrics:
+
+  # ── Exposure (E) ────────────────────────────────────────────────────────────
+  - id: E1
+    construct: E
+    unit: Technology used
+    gathering: [Organization assets inventory, Nmap]
+    metric: "# of different technologies used"
+    orientation: higher_is_worse
+  - id: E2
+    construct: E
+    unit: Public IPs
+    gathering: [Nmap, Shodan]
+    metric: "# public IPs / # necessary public IPs"
+    orientation: higher_is_worse
+  - id: E3
+    construct: E
+    unit: Open ports and service visibility
+    gathering: [Nmap, sqlmap]
+    metric: "# visible ports / # necessary visible ports"
+    orientation: higher_is_worse
+  - id: E4
+    construct: E
+    unit: Number of users
+    gathering: [Active Directory, /etc/passwd]
+    metric: >-
+      # privileged users / # total users; # authenticated users / # total
+      users; # users with shared accounts / # total users
+    orientation: higher_is_worse
+  - id: E5
+    construct: E
+    unit: Number of computers or devices
+    gathering: [Nmap, Active Directory]
+    metric: "# registered computers / # total computers"
+    orientation: lower_is_worse   # unregistered share is the exposure signal
+  - id: E6
+    construct: E
+    unit: Asset location and access
+    gathering: [Physical inventory]
+    metric: >-
+      Access to assets from location / business rules requiring access from a
+      specific location
+    orientation: higher_is_worse
+
+  # ── Traceability (T) ────────────────────────────────────────────────────────
+  - id: T1
+    construct: T
+    unit: User activity registration
+    gathering: [File logs, Application logs]
+    metric: "User authentication vs. expected authentication"
+    orientation: higher_is_better
+  - id: T2
+    construct: T
+    unit: Logs
+    gathering: [OS logs, Network logs, Device logs, Application logs, Database logs]
+    metric: >-
+      Automated activities vs. expected transactions; devices online /
+      expected or registered devices; traffic or transactions / expected
+      traffic and transactions volume
+    orientation: higher_is_better
+  - id: T3
+    construct: T
+    unit: Privileges and user permissions
+    gathering: [Active Directory, OS, Application and system configuration]
+    metric: "User authorization for activities / roles and responsibilities"
+    orientation: higher_is_better
+  - id: T4
+    construct: T
+    unit: Physical monitoring and access control
+    gathering: [CCTV, Door locks, Fire alarms, Temperature sensors, Presence sensors]
+    metric: "Registered behavior / expected behavior"
+    orientation: higher_is_better
+
+  # ── Motivation (M) ──────────────────────────────────────────────────────────
+  - id: M1
+    construct: M
+    unit: Value of assets and information
+    gathering: [Business impact analysis, Asset and data classification,
+                Crown jewel register, Sector threat intelligence reports
+                (ENISA sector threat reports; CISA sectoral advisories;
+                VCDB sector-level incident statistics)]
+    metric: >-
+      Weighted proportion of business-critical or sensitive assets among
+      in-scope assets; normalized sector incident rate: mean annual incidents
+      per organization in the assessed sector derived from multi-year public
+      threat intelligence, divided by the cross-sector mean
+    orientation: higher_is_worse
+    confidence_note: "kappa fixed at 0.50 for the sector incident rate in the current evaluation"
+  - id: M2
+    construct: M
+    unit: Ease of capitalization
+    gathering: [Business process mapping, Backup inventory, Public disclosure review]
+    metric: >-
+      Proportion of high-value assets whose compromise would enable direct
+      extortion, fraud, service disruption, or resale
+    orientation: higher_is_worse
+  - id: M3
+    construct: M
+    unit: Ease of exploitation
+    gathering: [Vulnerability scanner, Exposure inventory, EPSS, CISA KEV, CVSS v4]
+    metric: >-
+      Proportion of exposed or reachable assets with at least one KEV-listed
+      vulnerability or EPSS above a defined threshold
+    orientation: higher_is_worse
+  - id: M4
+    construct: M
+    unit: Time required (attack path effort)
+    gathering: [Cyber exposure profile graph query, Attack graph analysis,
+                BAS / purple team validation where available]
+    metric: >-
+      Median shortest attack path length from exposed entry points to crown
+      jewel assets, or proportion reachable within <= 2 steps
+    orientation: lower_is_worse
+  - id: M5
+    construct: M
+    unit: Required attacker sophistication
+    gathering: [CVSS v4 exploitability fields, BAS / pentest results]
+    metric: >-
+      Proportion of relevant paths requiring only low attacker prerequisites
+      (e.g., low AC, no AT, low PR)
+    orientation: higher_is_worse
+  - id: M6
+    construct: M
+    unit: Regulated data attractiveness
+    gathering: [Data classification register, Regulatory compliance documentation,
+                Privacy impact assessment, Applicable sector regulation
+                (HIPAA, PCI-DSS, GDPR, national public administration data laws)]
+    metric: >-
+      Weighted proportion of in-scope data assets belonging to
+      high-attractiveness regulated categories (protected health information,
+      financial account data, personally identifiable citizen records,
+      classified government information); category weights derived from the
+      sector regulatory regime and recorded in this registry
+    orientation: higher_is_worse
+    confidence_note: "kappa fixed at 0.75 in the current evaluation (derived from compliance documentation)"
+
+  # ── Systems Update (U) ──────────────────────────────────────────────────────
+  - id: U1
+    construct: U
+    unit: Patch policy conformance
+    gathering: [CMDB / asset inventory, Patch management platform, Vulnerability management]
+    metric: "# in-scope assets compliant with patch policy / # in-scope assets"
+    orientation: higher_is_better
+  - id: U2
+    construct: U
+    unit: Test and deployment latency
+    gathering: [Change management records, Patch deployment logs]
+    metric: "Median days from patch release to production deployment for standard updates"
+    orientation: lower_is_better
+  - id: U3
+    construct: U
+    unit: Legacy systems with no updates (unsupported assets)
+    gathering: [Asset inventory, Vendor lifecycle / support data]
+    metric: >-
+      # end-of-support / end-of-life assets / # in-scope assets; compensating
+      control coverage for such assets
+    orientation: lower_is_better
+  - id: U4
+    construct: U
+    unit: Time to update for critical updates
+    gathering: [Vulnerability management, KEV / CVSS prioritization, Deployment logs]
+    metric: >-
+      Median or P90 days to remediate critical or KEV-listed vulnerabilities,
+      or % remediated within SLA
+    orientation: lower_is_better
+
+# ── Operationalization conventions (apply uniformly to all metrics) ───────────
+conventions:
+  normalization: >-
+    Raw metrics are normalized to [0,1] and directionally oriented. Where
+    natural bounds are unavailable, the normalization range is fixed through
+    policy thresholds or empirical study percentiles; the choice is recorded
+    in the computational trace.
+  expected_value_derivation:
+    primary: >-
+      Rolling empirical baseline: mean of the observed quantity over a 90-day
+      lookback window immediately preceding the current observation window,
+      conditioned on the same user, device, or service scope.
+    secondary: >-
+      Policy-derived floor when 90-day history is unavailable: minimum
+      quantity mandated by access control policy, role definition, or SLA for
+      the relevant entity class.
+    recording: >-
+      Derivation method, baseline window, and entity counts per method are
+      recorded per observation window and feed the completeness dimension
+      kappa.
+  missing_logs: >-
+    A source with no records during the window and no decommission event is
+    unobserved, not zero-activity. Ratio metrics exclude affected entities
+    (gap count recorded); kappa = observed entities / total registered
+    entities. Gap count > 20% triggers a degraded-confidence annotation; a
+    degraded-confidence mitigating metric cannot improve the aggregate
+    component score relative to the prior window.
+  truncated_logs: >-
+    Pro-rata adjustment (window duration / covered duration) when covered
+    duration >= 50% of the window; below 50% the source is reclassified as
+    missing. Freshness phi is set to the band of the covered duration, at
+    most 0.55 for a mid-window truncation.
+
+# ── Confidence model ──────────────────────────────────────────────────────────
+confidence_model:
+  formula: "c_i = kappa_i * phi_i * s_i"
+  completeness_kappa: [0.10, 0.25, 0.50, 0.75, 1.00]
+  freshness_phi:     [0.10, 0.30, 0.55, 0.80, 1.00]
+  source_authority_s:
+    canonical_primary: 1.00     # e.g., CMDB for assets, AD for accounts
+    secondary_derived: 0.75     # e.g., network-scan inferred asset lists
+    tertiary_or_analyst: 0.50
+    unverified_or_assumed: 0.20
+
+# ── Aggregation ───────────────────────────────────────────────────────────────
+aggregation:
+  component_score: "C = sum(w_i * c_i * m_i) / sum(w_i * c_i)"
+  weights: "Equal within each construct unless a justified alternative is reported"
+  conservative_rules:
+    - "Uncertainty in a mitigating metric cannot improve the aggregate score"
+    - "CTI relevance is never confused with local exposure status"
+  likelihood_rule: >-
+    z = alpha*ln(eps+E) + beta*ln(eps+M) - gamma*ln(eps+T) - delta*ln(eps+U);
+    L = 1/(1+exp(-z)); reference parameterization alpha=beta=gamma=delta=1,
+    eps = 1e-6. Equivalent odds form:
+    L/(1-L) = (eps+E)^alpha (eps+M)^beta / [(eps+T)^gamma (eps+U)^delta].
