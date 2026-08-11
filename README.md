@@ -93,8 +93,8 @@ Parameters: `min_df_bigram=20`, `min_df_trigram=10`, `NPMI >= 0.30`,
 ---
 
 ## Metric registry (Artifact A3)
-`metric_registry.yaml` — the complete metric registry: 20 metrics across
-the four constructs (E, T, M, U) with gathering methods, formulas,
+`metric_registry.yaml` — the complete metric registry: 27 metrics across
+the four constructs (E=8, T=7, M=7, U=5) with gathering methods, formulas,
 orientations, normalization conventions, the confidence model
 (c_i = kappa_i * phi_i * s_i), and the aggregation and likelihood rules.
 
