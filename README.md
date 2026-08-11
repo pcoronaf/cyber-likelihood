@@ -85,7 +85,7 @@ Parameters: `min_df_bigram=20`, `min_df_trigram=10`, `NPMI >= 0.30`,
 | `cluster_centers.npy` | L2-normalized cluster centroids |
 | `term_centroids.npy` | Mean TF-IDF per cluster |
 | `corpus_clustered.pkl` | Corpus with cluster and construct fields |
-| `silhouette_scores.json` | Silhouette scores for K=2..9 |
+| `silhouette_scores.json` | Silhouette scores for K=2..12 |
 | `pipeline_results.json` | Summary statistics |
 | `unified_graph.pkl` | NetworkX MultiDiGraph (Artifact A1) |
 | `unified_graph.json` | Same graph as node-link JSON |

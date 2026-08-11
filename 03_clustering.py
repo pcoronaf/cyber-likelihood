@@ -70,7 +70,7 @@ def run_svd(X, k=150):
 
 
 # ── 3. SILHOUETTE K-SELECTION ─────────────────────────────────────────────────
-def select_k(Z_n, k_range=range(2, 10), n_subs=5, sub_n=10_000):
+def select_k(Z_n, k_range=range(2, 13), n_subs=5, sub_n=10_000):
     print(f"\nSilhouette K-selection ({n_subs} sub-samples x {sub_n:,} embeddings):")
     rng = np.random.RandomState(0)
     N   = len(Z_n)
