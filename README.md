@@ -26,6 +26,13 @@ Then set `INPUT_PKL` at the top of `02_nlp_pipeline.py` accordingly.
 
 ## Requirements
 
+Run in virtual environment
+```bash
+python3 -m venv ~/.venvs/cyber-likelihood
+source ~/.venvs/cyber-likelihood/bin/activate
+
+```
+
 ```bash
 pip install scikit-learn numpy scipy datasketch networkx rdflib
 ```
