@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "scope": "Versioned source files only. A commit does not establish execution time or use of a dataset.",
+  "revisions": [
+    {
+      "commit": "785b812ad8467cde532a4931759b327af1c48d2d",
+      "committed_utc": "2026-04-23T03:35:36Z",
+      "default_k_inclusive": [
+        2,
+        9
+      ],
+      "tracked_blobs": {
+        "00a_download_casie.py": "1abd66fec3d2cd6d5d361f56cc4eb068b9115a09",
+        "00b_download_nvd.py": "bc02f6792d41f8c306078957166f141fdd7a71c6",
+        "01_merge.py": "0dba4ad0c0fdce487a8be4c5b98eff3f4778b508",
+        "02_nlp_pipeline.py": "b5c8d350ebdc1cefb16385af7b0442b94586b566",
+        "02a_extract_collocations.py": "f8a7ac53c585d1ca36d3c274871c6fe9b29c12e6",
+        "03_clustering.py": "e7f65b400daeed23835d0f43893b6fef9fb3e12e",
+        "04_graph.py": "5029a4136c88bed6f029ccda121863387fb4624f",
+        "05_visualize_graph.py": "b6581bffddc7a1a06761d947e5bee97f5ede88ce",
+        "README.md": "d8ae739dd164e2a3cc3af665c7912060d24335df",
+        "path_config.py": "2567b0b8acfb0bd8ad94a34686ad8c6da3f42e98",
+        "setup.sh": "3b810ed298be974fec3e4106eb09f08da720fb2d"
+      }
+    },
+    {
+      "commit": "d022ad686a9595211af689b675882caaaee9a76d",
+      "committed_utc": "2026-08-11T18:14:17Z",
+      "default_k_inclusive": [
+        2,
+        12
+      ],
+      "tracked_blobs": {
+        "00a_download_casie.py": "1abd66fec3d2cd6d5d361f56cc4eb068b9115a09",
+        "00b_download_nvd.py": "bc02f6792d41f8c306078957166f141fdd7a71c6",
+        "01_merge.py": "0dba4ad0c0fdce487a8be4c5b98eff3f4778b508",
+        "02_nlp_pipeline.py": "b5c8d350ebdc1cefb16385af7b0442b94586b566",
+        "02a_extract_collocations.py": "f8a7ac53c585d1ca36d3c274871c6fe9b29c12e6",
+        "03_clustering.py": "01a0a08e88b63dfb97bca745c3a7fcae11410c3d",
+        "04_graph.py": "5029a4136c88bed6f029ccda121863387fb4624f",
+        "05_visualize_graph.py": "b6581bffddc7a1a06761d947e5bee97f5ede88ce",
+        "README.md": "21064bcd5e87bd2eadd3dab3b7db2a46fed6feb9",
+        "path_config.py": "2567b0b8acfb0bd8ad94a34686ad8c6da3f42e98",
+        "setup.sh": "3b810ed298be974fec3e4106eb09f08da720fb2d"
+      }
+    },
+    {
+      "commit": "7f1f20889e5e7ddd4eb881cab70af9d47cb1cce0",
+      "committed_utc": "2026-08-11T18:29:42Z",
+      "default_k_inclusive": [
+        2,
+        12
+      ],
+      "tracked_blobs": {
+        "00a_download_casie.py": "1abd66fec3d2cd6d5d361f56cc4eb068b9115a09",
+        "00b_download_nvd.py": "bc02f6792d41f8c306078957166f141fdd7a71c6",
+        "01_merge.py": "0dba4ad0c0fdce487a8be4c5b98eff3f4778b508",
+        "02_nlp_pipeline.py": "b5c8d350ebdc1cefb16385af7b0442b94586b566",
+        "02a_extract_collocations.py": "f8a7ac53c585d1ca36d3c274871c6fe9b29c12e6",
+        "03_clustering.py": "01a0a08e88b63dfb97bca745c3a7fcae11410c3d",
+        "04_graph.py": "5029a4136c88bed6f029ccda121863387fb4624f",
+        "05_visualize_graph.py": "b6581bffddc7a1a06761d947e5bee97f5ede88ce",
+        "README.md": "638a2d5b96ff3693f1f97503fe2c83ee775f9eac",
+        "metric_registry.yaml": "be6c8a0c10237b276928559b026a330d1c726747",
+        "metric_registry_likelihood_v1.0thesis.xlsx": "74c69ffd5b7ecf67c69ab6e9bb7fb2fde4dc9be9",
+        "path_config.py": "2567b0b8acfb0bd8ad94a34686ad8c6da3f42e98",
+        "setup.sh": "3b810ed298be974fec3e4106eb09f08da720fb2d"
+      }
+    },
+    {
+      "commit": "dbd6301bed5189497f3514018232e57b9697c6d6",
+      "committed_utc": "2026-08-24T00:54:21Z",
+      "default_k_inclusive": [
+        2,
+        12
+      ],
+      "tracked_blobs": {
+        "00a_download_casie.py": "1abd66fec3d2cd6d5d361f56cc4eb068b9115a09",
+        "00b_download_nvd.py": "bc02f6792d41f8c306078957166f141fdd7a71c6",
+        "00c_download_kev.py": "8a51e2ce06d62f9b3aa2274ae4979a866ea0096d",
+        "01_merge.py": "0dba4ad0c0fdce487a8be4c5b98eff3f4778b508",
+        "02_nlp_pipeline.py": "b5c8d350ebdc1cefb16385af7b0442b94586b566",
+        "02a_extract_collocations.py": "f8a7ac53c585d1ca36d3c274871c6fe9b29c12e6",
+        "03_clustering.py": "01a0a08e88b63dfb97bca745c3a7fcae11410c3d",
+        "04_graph.py": "5029a4136c88bed6f029ccda121863387fb4624f",
+        "05_visualize_graph.py": "b6581bffddc7a1a06761d947e5bee97f5ede88ce",
+        "README.md": "8586103afa198429ec03a4a7003cb7f2c6c31b22",
+        "metric_registry.yaml": "be6c8a0c10237b276928559b026a330d1c726747",
+        "metric_registry_likelihood_v1.0thesis.xlsx": "74c69ffd5b7ecf67c69ab6e9bb7fb2fde4dc9be9",
+        "path_config.py": "2567b0b8acfb0bd8ad94a34686ad8c6da3f42e98",
+        "setup.sh": "3b810ed298be974fec3e4106eb09f08da720fb2d"
+      }
+    }
+  ]
+}
