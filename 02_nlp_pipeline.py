@@ -37,8 +37,9 @@ try:
     from phrase_table import PHRASES
     print(f"Loaded {len(PHRASES):,} corpus-derived collocations from phrase_table.py {datetime.now()}")
 except ImportError:
-    print("WARNING: phrase_table.py not found. Run 02a_extract_collocations.py first.")
-    PHRASES = []
+    raise RuntimeError("Missing phrase table. Run 02a_extract_collocations.py first.")
+if not PHRASES:
+    raise ValueError("Empty phrase table")
 
 # ── A. PLACEHOLDER PATTERNS ───────────────────────────────────────────────────
 PLACEHOLDERS = [
@@ -211,7 +212,6 @@ if __name__ == "__main__":
     print(f"Token stats: median={np.median(lengths):.0f}  "
           f"IQR=[{np.percentile(lengths,25):.0f}-{np.percentile(lengths,75):.0f}]  "
           f"P95={np.percentile(lengths,95):.0f}")
-    print("(Expected: median=38  IQR=[21-79])")
 
     # Save
     with open(f"{OUTPUT_DIR}/corpus_normalized.pkl", "wb") as f:
