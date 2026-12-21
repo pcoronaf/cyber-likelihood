@@ -19,7 +19,8 @@ Run first, as needed:
   00b_download_nvd.py     -> data/nvd_corpus.csv
   00c_download_kev.py     -> data/kev_corpus.csv
 
-Deduplication: MinHash LSH (Jaccard >= 0.92, char-5grams, 256 perms).
+Legacy candidate-only removal (LSH target 0.92, character 5-grams, 256 permutations).
+Use run_corpus.py for verified Jaccard decisions and source manifests.
 
 Outputs
 -------
@@ -297,7 +298,7 @@ def load_siem_sth(path):
 # ── DEDUPLICATION ─────────────────────────────────────────────────────────────
 
 def dedup(records, threshold=LSH_THRESHOLD, num_perm=LSH_NUM_PERM):
-    print(f"\nMinHash LSH dedup (Jaccard >= {threshold}, {num_perm} perms)...")
+    print(f"\nLegacy MinHash LSH removal (target {threshold}, {num_perm} perms)...")
     if not records:
         print("  No records loaded; skipping dedup.")
         return []
