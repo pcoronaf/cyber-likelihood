@@ -202,7 +202,7 @@ if __name__ == "__main__":
     # Write phrase_table.py (longest-first for greedy matching)
     with open(f"{OUTPUT_DIR}/phrase_table.py", "w", encoding="utf-8") as f:
         f.write('"""\nphrase_table.py — Empirically derived collocation table.\n\n')
-        f.write(f"Source:  five_source_corpus.pkl ({len(records):,} incident narratives)\n")
+        f.write(f"Source:  merged_corpus.pkl ({len(records):,} incident narratives)\n")
         f.write("Method:  NPMI + G² (Dunning 1993)\n")
         f.write(f"Params:  min_freq_bigram={MIN_BIGRAM_FREQ}, "
                 f"min_freq_trigram={MIN_TRIGRAM_FREQ}, "
