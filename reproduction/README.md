@@ -25,7 +25,7 @@ For a real run, keep a separate private record of the start and finish, observat
 
 The field assessment used expert diagnosis informed by an early metric registry and the expected directions of exposure, motivation, traceability and systems update. Existing, modified and newly introduced controls may coexist. A ranking reconstructed with the later A5 procedure is an illustration of the model. It does not establish which recommendation was issued, or when. Record the observation period, the date each source became available and the execution date separately.
 
-The organizational evaluation has two complete assessments per case. The observation horizon spans thirteen months. The first and second assessments are aligned to January and March 2025 for the reconstruction. February is the analytical boundary between two six-month outcome periods. Do not infer a common deployment date or expand two assessments into a monthly series.
+The organizational evaluation has two complete assessments per case. The observation horizon spans thirteen months. The first assessment took place in January 2025 and the second in March 2025 for every organization. These are the months of measurement. Scores were recalculated later using a common registry. February is the analytical boundary between two six-month outcome periods. Do not infer a common deployment date or expand two assessments into a monthly series.
 
 ### Outcome definitions
 
@@ -36,7 +36,7 @@ The organizational evaluation has two complete assessments per case. The observa
 
 ### Retrospective scoring profile
 
-Preserve the historical registry. In the reconstructed evaluation, exclude E1 if the asset denominator is unavailable. Use 24 organizational inputs and two sector estimates held constant across both assessments. For this profile, M6 is the sector proportion identifying at least one attack or breach during the preceding year. Use the proportion directly, without the historical division by two. Treat a midpoint estimate as imputed and record the rounding rule before scoring.
+Preserve the historical registry. M6 and M7 were estimated retrospectively from external sources and analytical assumptions. The available records do not establish whether the central estimates were set before or after the first H1 correlations were calculated. In the reconstructed evaluation, exclude E1 if the asset denominator is unavailable. Use 24 organizational inputs and two sector estimates held constant across both assessments. For this profile, M6 is the sector proportion identifying at least one attack or breach during the preceding year. Use the proportion directly, without the historical division by two. Treat a midpoint estimate as imputed and record the rounding rule before scoring.
 
 M7 is a sector proxy based on data sensitivity and regulatory relevance. Let J denote the analytical rating and D the share of confirmed sector breaches involving the selected data category. This index does not measure an organization's share of regulated assets.
 
