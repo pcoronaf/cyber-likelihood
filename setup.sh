@@ -81,8 +81,6 @@ echo "Checking ../data/ directory for uploaded CSV files..."
 REQUIRED=(
     "hackmageddon_merged.csv"
     "hackmageddon_merged_abbiati.csv"
-    "cissm_2014_mar2026.csv"
-    "eurepoc_global_dataset_1_3.csv"
 )
 MISSING=0
 for f in "${REQUIRED[@]}"; do
@@ -101,8 +99,6 @@ if [ "$MISSING" -gt 0 ]; then
     echo "  Expected sources:"
     echo "    hackmageddon_merged.csv        — Hackmageddon main timeline"
     echo "    hackmageddon_merged_abbiati.csv — Hackmageddon 2011-2012 supplement"
-    echo "    cissm_2014_mar2026.csv          — UMD CISSM Cyber Events Database"
-    echo "    eurepoc_global_dataset_1_3.csv  — EuRepoC Global Dataset v1.3"
 fi
 
 # ── Create output directory ───────────────────────────────────────────────────
@@ -113,12 +109,5 @@ echo "Created ./output/ directory"
 # ── Summary ───────────────────────────────────────────────────────────────────
 echo ""
 echo "=========================================="
-echo "SETUP COMPLETE — run order:"
-echo "=========================================="
-echo "  1. bash setup.sh                        (this script, already done)"
-echo "  2. python 01_merge.py                   (three-source corpus)"
-echo "  3. python 02a_extract_collocations.py   (build phrase_table.py)"
-echo "  4. python 02_nlp_pipeline.py            (normalize text)"
-echo "  5. python 03_clustering.py              (TF-IDF + SVD + k-means)"
-echo "  6. python 04_graph.py                   (knowledge graph)"
-echo "=========================================="
+echo "Environment prepared. See README.md for the source manifest."
+echo "Use python run_corpus.py PRIVATE_CONFIG NEW_PRIVATE_DIRECTORY for controlled reruns."
