@@ -1,107 +1,66 @@
-# Measuring Likelihood in Cybersecurity
-## Corona-Fraga et al. (2026)
+# Cyber likelihood | Reproducing the text analysis
 
----
+The organizational assessment and the text experiment have different populations. See [field documentation](reproduction/README.md). A text cluster is not evidence of the condition of an organization. Keep source data, manifests, record identifiers, text, outputs and field notes outside the repository.
 
-## Scripts — run in order
+## Controlled text runs
 
-| Script | What it does | Input | Output |
-|---|---|---|---|
-| `01_merge.py` | Merge VCDB + HM_MAIN + HM_ABBIATI + CASIE + SIEM | Raw CSVs/JSONs | `merged_corpus.csv/pkl` |
-| `02a_extract_collocations.py` | Extract empirical phrase collocations via NPMI + G² | `*_corpus.pkl` | `phrase_table.py`, `collocations_*.tsv` |
-| `02_nlp_pipeline.py` | NLP normalization (fixed lemmatizer, phrase promotion) | `merged_corpus.pkl` | `corpus_normalized.pkl` |
-| `03_clustering.py` | TF-IDF → SVD → spherical k-means K=4 | `corpus_normalized.pkl` | `corpus_clustered.pkl`, arrays |
-| `04_graph.py` | Unified knowledge graph (Artifact A1) | ATT&CK + D3FEND + clustered corpus | `unified_graph.pkl/json` |
-
-### Two corpus options
-
-Use `01_merge.py` for the **corpora** :
-```
-Comment the sources in 01_merge.py to select datasets to be processed.
-```
-
-Then set `INPUT_PKL` at the top of `02_nlp_pipeline.py` accordingly.
-
----
-
-## Requirements
-
-Run in virtual environment
-```bash
-python3 -m venv ~/.venvs/cyber-likelihood
-source ~/.venvs/cyber-likelihood/bin/activate
-
-```
+The historical snapshots remain available in Git. The new entry point is `run_corpus.py`. The profile names indicate the target design. A new execution does not authenticate a historical run. Use one clean checkout, an isolated Python environment, a new private output directory and a manifest for each run. Run the following commands from the root.
 
 ```bash
-pip install scikit-learn numpy scipy datasketch networkx rdflib
+python -m pip install numpy scipy scikit-learn datasketch threadpoolctl
+python -m unittest discover -s tests -p test_corpus.py
+python -c "import platform,importlib.metadata as m; print(platform.python_version()); print({p:m.version(p) for p in ['numpy','scipy','scikit-learn','datasketch','threadpoolctl']})"
+git rev-parse HEAD
+python run_corpus.py ../private/public.json ../private/experiment-01
 ```
 
-Clone external data sources:
+Record the actual versions and full commit in the manifest. Pin the same versions for subsequent comparisons. Preserve the full environment separately with `python -m pip freeze`. Example with placeholders to replace before use
+
+```json
+{
+  "profile": "august-public",
+  "revision": "<full commit>",
+  "python": "<version>",
+  "packages": {
+    "numpy":"<version>", "scipy":"<version>", "scikit-learn":"<version>",
+    "datasketch":"<version>", "threadpoolctl":"<version>"
+  },
+  "dedup": "verified",
+  "dimensions": [150],
+  "sources": {
+    "VCDB": {"path":"./VCDB/data/json","version":"<snapshot>"},
+    "HM_MAIN": {"path":"../data/hackmageddon_merged.csv","version":"<snapshot>"},
+    "HM_ABBIATI": {"path":"../data/hackmageddon_merged_abbiati.csv","version":"<snapshot>"}
+  }
+}
+```
+
+| Profile | Required inputs | Silhouette sweep |
+|---|---|---|
+| april-combined | Public three plus SIEM_STH_CSV | 2–9 |
+| august-combined | Public three plus SIEM_STH_CSV | 2–12 |
+| august-public | VCDB, HM_MAIN, HM_ABBIATI | 2–12 |
+| august-contrast | Combined four plus CASIE, CASIE_SYSUPDATE, NVD and KEV | 2–12 |
+
+Paths are relative to the launch directory. Use an actual snapshot or release identifier for each source. SIEM_STH_CSV points to the auxiliary narrative CSV. Its name alone establishes neither origin in operational logs nor a link to the field cases. For the contrast profile, `00a_download_casie.py` prepares the two CASIE inputs, `00b_download_nvd.py` prepares NVD and `00c_download_kev.py` prepares KEV. CISSM and EuRepoC are excluded. Run acquisition separately and preserve the dated files. Graph acquisition in setup.sh is optional for this text-only path.
+
+The runner checks sources and versions, logs input and code hashes and creates a fresh phrase table. The verified rule checks exact Jaccard ≥ 0.92 on lowercase, whitespace-collapsed character 5-grams after MinHash LSH proposes a pair. Both greedy passes retain the earliest surviving record in profile order, sorted VCDB paths and CSV order. The lsh option drops candidates without verification. This reconstructs a rule, not the original file-system enumeration. Each run logs both passes and a deterministic 256-row sample for missed candidates. A null recall means the sample has no qualifying pair. Candidate verification cannot recover missed pairs.
+
+`run.json` must say `complete: true` before use. Inspect counts.json, raw_keys.csv, the pair logs and dedup_delta.json. The modeled.csv file retains text and must stay private. The normalizer uses 127 stop words and 91 lemma keys. Phrase extraction uses its own 131 stop words and 253 seed terms. Refit phrases for each configuration and archive the phrase table. Any sensitivity study should vary the SVD dimensions explicitly, for example [100,150,200].
+
+The analysis uses word TF-IDF, randomized SVD, L2-normalized rows and Lloyd KMeans minimizing Euclidean inertia. Centers are normalized after fitting. Selection uses cosine silhouette on five subsamples with stored inner and outer indices. For each even K from 4 through the ceiling, full fits use 25 initializations. Each dimension folder contains analysis.json, cluster sizes, terms, row indices, source counts, scores and labels. Numeric cluster IDs are local to the fit. Match topics by content and source composition. This replaces the previously referenced separate public K sweep. The legacy 01–03 entry points remain for inspection and do not enforce the controlled manifest.
+
+## Independent checks
+
 ```bash
-git clone --depth=1 https://github.com/vz-risk/VCDB.git
-git clone --depth=1 https://github.com/mitre-attack/attack-stix-data.git
-git clone --depth=1 https://github.com/d3fend/d3fend-ontology.git
+python corpus_audit.py profile ../data/SIEM_logs_STH_2025.csv
+python corpus_audit.py compare ../private/combined/modeled.csv ../private/public/modeled.csv ../private/differences.csv
 ```
 
----
+The profile checks the metadata, including whether organization codes span multiple sectors. The opening diagnostic uses the first eight whitespace-delimited words in lowercase. Codes 1–60 provide the lookup and codes above 60 form the check set. Count only uniquely matching correct classes. This descriptive test measures repetition of wording, not predictive performance or actual organization identity.
 
-## Configure paths
+Comparison restricts both inputs to public rows and counts multiplicities of (source, legacy ID, SHA-256 of the cleaned summary). A text edit or ID change produces a removal and an addition. Inspect unmatched rows before attributing a cause. The two published totals alone cannot identify the symmetric difference.
 
-Edit the `CONFIGURE PATHS` section at the top of each script. All scripts
-read from and write to `./output/` by default.
+## Separate graph and registry resources
 
----
-
-### Lemmatizer (02_nlp_pipeline.py)
-The `-ation -> e` suffix rule in a naive lemmatizer silently destroys
-critical security vocabulary:
-- `authentication` → `authenticae` (broken)
-- `exfiltration`   → `exfiltrae`   (broken)
-- `information`    → `informae`    (broken)
-
-**Fix:** An explicit exception dictionary covering all security `-ation`
-words returns them unchanged. No suffix rule applies to this class.
-
-### Phrase table (02a_extract_collocations.py)
-This script extracts collocations using:
-
-- **NPMI** (Normalised Pointwise Mutual Information): measures how much
-  more a pair co-occurs than chance predicts.
-- **G² (Dunning, 1993)**: log-likelihood ratio, preferred over chi² for
-  count data, stable at low frequencies.
-
-Parameters: `min_df_bigram=20`, `min_df_trigram=10`, `NPMI >= 0.30`,
-`G² >= 15.0`, domain-filtered against a cybersecurity seed lexicon.
-
-
-
-## Output files after full pipeline
-
-| File | Description |
-|---|---|
-| `merged_corpus.csv` | Raw three-source corpus |
-| `five_source_corpus.csv` | Raw five-source corpus |
-| `phrase_table.py` | Empirical collocation table (imported by 02) |
-| `collocations_accepted.tsv` | Ranked collocations with NPMI and G² scores |
-| `corpus_normalized.pkl` | Normalized corpus |
-| `tfidf_matrix.npz` | Sparse TF-IDF matrix |
-| `tfidf_vectorizer.pkl` | Fitted vectorizer |
-| `svd_embeddings.npy` | Document embeddings Z = U_k Σ_k |
-| `cluster_labels.npy` | Cluster assignment (0-3) per document |
-| `cluster_centers.npy` | L2-normalized cluster centroids |
-| `term_centroids.npy` | Mean TF-IDF per cluster |
-| `corpus_clustered.pkl` | Corpus with cluster and construct fields |
-| `silhouette_scores.json` | Silhouette scores for K=2..12 |
-| `pipeline_results.json` | Summary statistics |
-| `unified_graph.pkl` | NetworkX MultiDiGraph (Artifact A1) |
-| `unified_graph.json` | Same graph as node-link JSON |
-
----
-
-## Metric registry (Artifact A3)
-`metric_registry.yaml` — the complete metric registry: 27 metrics across
-the four constructs (E=8, T=7, M=7, U=5) with gathering methods, formulas,
-orientations, normalization conventions, the confidence model
-(c_i = kappa_i * phi_i * s_i), and the aggregation and likelihood rules.
-
+`04_graph.py` and `05_visualize_graph.py` are separate legacy steps that require their own artifacts and dependencies. The text runner does not instantiate organizational graphs. See `metric_registry.yaml` and `metric_registry_likelihood_v1.0thesis.xlsx` for the historical metric definitions and the reproduction notes for evaluation-specific adaptations.
