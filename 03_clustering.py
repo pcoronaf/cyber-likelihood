@@ -1,15 +1,15 @@
 """
 03_clustering.py
 ================
-TF-IDF vectorization, truncated SVD, and spherical k-means clustering.
+TF-IDF vectorization, truncated SVD, and Lloyd k-means on L2-normalized embeddings clustering.
 
 Parameters 
 -----------------------
   TF-IDF: word analyser, n-gram (1,3), sublinear_tf, smooth_idf, L2
-           min_df=10 (same 0.06% df threshold min_df=20 at N=33k)
+           min_df=10
            max_df=0.90
   SVD:    k=150, randomized solver, oversampling p=20, 5 power iterations
-  Cluster: spherical k-means, k-means++ seeding, 25 inits, 300 iter, K=4
+  Cluster: Lloyd k-means on L2-normalized embeddings, k-means++ seeding, 25 inits, 300 iter, K=4
 
 Input:   output/corpus_normalized.pkl
 Outputs: output/tfidf_matrix.npz
@@ -47,14 +47,13 @@ def build_tfidf(texts):
         sublinear_tf  = True,      # tf'(t,d) = 1 + log(tf(t,d))
         smooth_idf    = True,      # idf(t) = log((1+N)/(1+df(t))) + 1
         norm          = "l2",      # unit-length document vectors
-        min_df        = 10,        # 0.06% threshold  min_df=20
+        min_df        = 10,
         max_df        = 0.90,
         token_pattern = r"[a-z][a-z0-9_]*[a-z0-9]|[a-z]",
     )
     X = vec.fit_transform(texts)
     N, V = X.shape
     print(f"  Shape: {N:,} x {V:,}   NNZ={X.nnz:,}   density={X.nnz/(N*V):.4%}")
-    print(f"  (Expected: 33,412 x 12,400   NNZ~4.7M   density=1.13%)")
     return X, vec
 
 
@@ -83,15 +82,16 @@ def select_k(Z_n, k_range=range(2, 13), n_subs=5, sub_n=10_000):
             lbl = km.fit_predict(Z_n[idx])
             if len(np.unique(lbl)) >= 2:
                 scores.append(silhouette_score(Z_n[idx], lbl, metric="cosine",
-                                               sample_size=min(3_000, sub_n)))
+                                               sample_size=min(3_000, sub_n),
+                                               random_state=1000*k + s))
         sil[k] = (float(np.mean(scores)), float(np.std(scores)))
         print(f"  K={k}  sil={sil[k][0]:.4f} +/- {sil[k][1]:.4f}")
     return sil
 
 
-# ── 4. SPHERICAL K-MEANS K=4 ──────────────────────────────────────────────────
+# ── 4. LLOYD K-MEANS K=4 ──────────────────────────────────────────────────
 def run_kmeans(Z_n, k=4, n_init=25, max_iter=300):
-    print(f"\nFinal spherical k-means K={k}, {n_init} inits, {max_iter} iter...")
+    print(f"\nFinal Lloyd k-means on L2-normalized embeddings K={k}, {n_init} inits, {max_iter} iter...")
     t0 = time.time()
     best_labels = None; best_inertia = np.inf; best_centers = None
     for trial in range(n_init):
@@ -106,7 +106,6 @@ def run_kmeans(Z_n, k=4, n_init=25, max_iter=300):
     uniq, cnts = np.unique(best_labels, return_counts=True)
     for c, n in zip(uniq, cnts):
         print(f"  C{c+1}: n={n:,} ({n/len(Z_n)*100:.1f}%)")
-    print("  (Expected: C1=8420(28%)  C2=7180(24%)  C3=6950(23%)  C4=7640(25%))")
     return best_labels, best_centers
 
 
