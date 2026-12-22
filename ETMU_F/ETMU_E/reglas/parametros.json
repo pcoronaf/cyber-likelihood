@@ -1,0 +1,49 @@
+{
+  "version": "ETMU-C1.1",
+  "epsilon": 1e-06,
+  "coeficientes": {
+    "E": 1,
+    "T": 1,
+    "M": 1,
+    "U": 1
+  },
+  "anclas": {
+    "E2": 1.5,
+    "E3": 1.6,
+    "E4": 0.1,
+    "E6": 0.05,
+    "U2": 90
+  },
+  "simulacion": {
+    "semilla": 20261221,
+    "extracciones": 10000,
+    "dirichlet_por_metrica": 10,
+    "uniformes": {
+      "E2": [
+        1.4,
+        1.6
+      ],
+      "E3": [
+        1.48,
+        1.72
+      ],
+      "E4": [
+        0.08,
+        0.12
+      ],
+      "E6": [
+        0.04,
+        0.06
+      ],
+      "U2": [
+        72,
+        108
+      ],
+      "M6_gobierno": [
+        0.48,
+        0.91
+      ]
+    },
+    "dependencia": "Un vector de parámetros por extracción, compartido por las 15 organizaciones y ambos cortes. Independencia entre bloques y anclas. Pesos dependientes dentro de cada Dirichlet."
+  }
+}

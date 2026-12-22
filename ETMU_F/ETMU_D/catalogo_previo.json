@@ -1,0 +1,46 @@
+{
+  "D3F-LM-001": {
+    "componentes": "T",
+    "severidad": 0.8
+  },
+  "D3F-CA-001": {
+    "componentes": "TE",
+    "severidad": 0.75
+  },
+  "D3F-UBA-001": {
+    "componentes": "T",
+    "severidad": 0.7
+  },
+  "D3F-AI-001": {
+    "componentes": "E",
+    "severidad": 0.85
+  },
+  "D3F-AM-001": {
+    "componentes": "ET",
+    "severidad": 0.8
+  },
+  "D3F-NF-001": {
+    "componentes": "E",
+    "severidad": 0.75
+  },
+  "D3F-PM-001": {
+    "componentes": "U",
+    "severidad": 0.9
+  },
+  "D3F-VM-001": {
+    "componentes": "UE",
+    "severidad": 0.85
+  },
+  "D3F-EOL-001": {
+    "componentes": "U",
+    "severidad": 0.8
+  },
+  "D3F-MDM-001": {
+    "componentes": "ET",
+    "severidad": 0.88
+  },
+  "D3F-NS-001": {
+    "componentes": "E",
+    "severidad": 0.72
+  }
+}

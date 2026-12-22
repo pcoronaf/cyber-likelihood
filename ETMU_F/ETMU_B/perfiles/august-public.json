@@ -1,0 +1,30 @@
+{
+  "profile": "august-public",
+  "revision": "7e47eb7ae109f5df5082665d92c3fd3559bbd4e9",
+  "python": "<version>",
+  "packages": {
+    "numpy": "<version>",
+    "scipy": "<version>",
+    "scikit-learn": "<version>",
+    "datasketch": "<version>",
+    "threadpoolctl": "<version>"
+  },
+  "dedup": "verified",
+  "dimensions": [
+    150
+  ],
+  "sources": {
+    "VCDB": {
+      "path": "../../datos/VCDB/data/json",
+      "version": "<corte y versión>"
+    },
+    "HM_MAIN": {
+      "path": "../../datos/hackmageddon_merged.csv",
+      "version": "<corte y versión>"
+    },
+    "HM_ABBIATI": {
+      "path": "../../datos/hackmageddon_merged_abbiati.csv",
+      "version": "<corte y versión>"
+    }
+  }
+}

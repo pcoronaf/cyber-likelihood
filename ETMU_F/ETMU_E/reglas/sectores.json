@@ -1,0 +1,107 @@
+{
+  "Finanzas": {
+    "M6": 0.48,
+    "rango6": [
+      0.38,
+      0.58
+    ],
+    "D": 0.54,
+    "J": 0.9,
+    "M7": 0.792,
+    "rango7": [
+      0.65,
+      0.9
+    ],
+    "n_uk": 141,
+    "categoria": "Personal",
+    "n_dbir": 927,
+    "poblacion_uk": "Finance or insurance",
+    "origen_M6": "DSIT 2025 figura 4.2",
+    "pagina_DBIR": 11,
+    "estado_M6": "Observado externo"
+  },
+  "Salud": {
+    "M6": 0.41,
+    "rango6": [
+      0.31,
+      0.51
+    ],
+    "D": 0.45,
+    "J": 1,
+    "M7": 0.835,
+    "rango7": [
+      0.7,
+      0.95
+    ],
+    "n_uk": 150,
+    "categoria": "Medical",
+    "n_dbir": 1542,
+    "poblacion_uk": "Health or social care",
+    "origen_M6": "DSIT 2025 figura 4.2",
+    "pagina_DBIR": 11,
+    "estado_M6": "Observado externo"
+  },
+  "Manufactura": {
+    "M6": 0.48,
+    "rango6": [
+      0.38,
+      0.58
+    ],
+    "D": 0.33,
+    "J": 0.4,
+    "M7": 0.379,
+    "rango7": [
+      0.2,
+      0.55
+    ],
+    "n_uk": 150,
+    "categoria": "Personal",
+    "n_dbir": 1607,
+    "poblacion_uk": "Utilities or production",
+    "origen_M6": "DSIT 2025 figura 4.2",
+    "pagina_DBIR": 12,
+    "estado_M6": "Observado agrupado"
+  },
+  "Educación superior": {
+    "M6": 0.91,
+    "rango6": [
+      0.75,
+      1
+    ],
+    "D": 0.58,
+    "J": 0.75,
+    "M7": 0.699,
+    "rango7": [
+      0.55,
+      0.85
+    ],
+    "n_uk": 32,
+    "categoria": "Personal",
+    "n_dbir": 851,
+    "poblacion_uk": "Higher education institutions",
+    "origen_M6": "DSIT 2025 educación figura 2.1",
+    "pagina_DBIR": 10,
+    "estado_M6": "Observado externo, n=32"
+  },
+  "Administración pública": {
+    "M6": 0.7,
+    "rango6": [
+      0.48,
+      0.91
+    ],
+    "D": 0.47,
+    "J": 0.95,
+    "M7": 0.806,
+    "rango7": [
+      0.65,
+      0.95
+    ],
+    "n_uk": null,
+    "categoria": "Personal",
+    "n_dbir": 946,
+    "poblacion_uk": "Imputación de punto medio",
+    "origen_M6": "Libro sectorial 13-10-2026",
+    "pagina_DBIR": 13,
+    "estado_M6": "Imputado por analista"
+  }
+}

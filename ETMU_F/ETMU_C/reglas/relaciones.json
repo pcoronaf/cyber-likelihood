@@ -1,0 +1,167 @@
+{
+  "OWNS": {
+    "capa": 0,
+    "origen": [
+      "Organization"
+    ],
+    "destino": [
+      "Asset",
+      "Account",
+      "Application",
+      "Service",
+      "Zone",
+      "LogSource",
+      "DetectionRule"
+    ]
+  },
+  "OPERATES": {
+    "capa": 0,
+    "origen": [
+      "Organization"
+    ],
+    "destino": [
+      "Asset",
+      "Application",
+      "Service",
+      "Zone",
+      "LogSource",
+      "DetectionRule"
+    ]
+  },
+  "HAS_PROCESS": {
+    "capa": 0,
+    "origen": [
+      "Organization"
+    ],
+    "destino": [
+      "Process"
+    ]
+  },
+  "HOSTS": {
+    "capa": 1,
+    "origen": [
+      "Asset",
+      "Zone"
+    ],
+    "destino": [
+      "Asset",
+      "Application",
+      "Service"
+    ]
+  },
+  "RUNS": {
+    "capa": 1,
+    "origen": [
+      "Asset"
+    ],
+    "destino": [
+      "Application",
+      "Service"
+    ]
+  },
+  "HAS_ACCOUNT": {
+    "capa": 1,
+    "origen": [
+      "Asset",
+      "Service",
+      "Application"
+    ],
+    "destino": [
+      "Account"
+    ]
+  },
+  "DEPENDS_ON": {
+    "capa": 1,
+    "origen": [
+      "Service",
+      "Process",
+      "Application"
+    ],
+    "destino": [
+      "Service",
+      "Asset",
+      "Application"
+    ]
+  },
+  "HAS_VULNERABILITY": {
+    "capa": 2,
+    "origen": [
+      "Application",
+      "Asset",
+      "Service"
+    ],
+    "destino": [
+      "Vulnerability"
+    ]
+  },
+  "AFFECTS": {
+    "capa": 2,
+    "origen": [
+      "Vulnerability",
+      "Incident"
+    ],
+    "destino": [
+      "Asset",
+      "Application",
+      "Service"
+    ]
+  },
+  "OBSERVED_IN": {
+    "capa": 2,
+    "origen": [
+      "Observation",
+      "Incident",
+      "Indicator"
+    ],
+    "destino": [
+      "Asset",
+      "Application",
+      "Service",
+      "LogSource",
+      "Account"
+    ]
+  },
+  "DETECTED_BY": {
+    "capa": 2,
+    "origen": [
+      "Observation",
+      "Incident",
+      "AttackPattern",
+      "Asset"
+    ],
+    "destino": [
+      "DetectionRule",
+      "LogSource"
+    ]
+  },
+  "USES_TTP": {
+    "capa": 3,
+    "origen": [
+      "Incident",
+      "Observation"
+    ],
+    "destino": [
+      "AttackPattern"
+    ]
+  },
+  "EXPLOITS": {
+    "capa": 3,
+    "origen": [
+      "AttackPattern"
+    ],
+    "destino": [
+      "Vulnerability"
+    ]
+  },
+  "MITIGATES": {
+    "capa": 3,
+    "origen": [
+      "Control",
+      "DefensiveTechnique"
+    ],
+    "destino": [
+      "AttackPattern",
+      "Vulnerability"
+    ]
+  }
+}

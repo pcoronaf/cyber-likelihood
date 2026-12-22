@@ -1,4 +1,30 @@
-# Cyber likelihood | Reproducing the text analysis
+# Cyber likelihood | ETMU
+
+## Consolidated thesis release · A–F
+
+Use [ETMU_F/README.md](ETMU_F/README.md) for the integrated reproduction workflow and [the phase A notes](reproduction/README.md) for historical provenance. This branch builds on the phase B corpus tools below. The reference environment uses 64-bit CPython 3.12.14. Start from the repository root in a fresh virtual environment.
+
+```sh
+python -m pip install -r ETMU_F/requirements.txt
+python ETMU_F/reproducir.py demo --salida ../etmu-demo
+```
+
+The offline demo runs 68 tests and produces synthetic examples for graph extraction, scoring, control prioritization and statistical evaluation. Use a new destination outside the checkout for every run. The public demo replaces the individual field profile in the academic package with synthetic inputs. The `campo` mode reconstructs that example from authorized local inputs. The `corpus` mode requires the two April archives. Neither mode downloads research data.
+
+| Phase | Entry point | Purpose |
+| --- | --- | --- |
+| A | [History audit](reproduction/audit_history.py) | Coverage and provenance of the study |
+| B | [Text replication](ETMU_F/ETMU_B/replica.py) | Independent April replication and clustering |
+| C | [Profile query](ETMU_F/ETMU_C/perfil.sql) and [model](ETMU_F/ETMU_C/modelo.py) | Graph extraction and calculation of L |
+| D | [Prioritization](ETMU_F/ETMU_D/priorizar.py) | Control ranking and retrospective comparison |
+| E | [Evaluation](ETMU_F/ETMU_E/evaluar.py) | Paired changes, correlations and sensitivity checks |
+| F | [Reproduction runner](ETMU_F/reproducir.py) | Integrated checks and isolated output directories |
+
+The organizational indicator tracks conditions at two observation dates. Ranking agreement measures computational reproducibility. The study provides no causal estimate of control effectiveness or calibrated probability of a future incident.
+
+---
+
+## Reproducing the text analysis
 
 The organizational assessment and the text experiment have different populations. See [field documentation](reproduction/README.md). A text cluster is not evidence of the condition of an organization. Keep source data, manifests, record identifiers, text, outputs and field notes outside the repository.
 
